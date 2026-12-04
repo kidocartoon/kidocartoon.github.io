@@ -1,182 +1,305 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kido Cartoon | Har roz ek nayi kahani</title>
-<meta name="description" content="Kido Cartoon: bachon ke liye rozana nayi cartoon kahaniyan. Moral stories, jungle adventures aur hansi mazaak.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --sky: #BDE7FF;
-    --leaf: #2E9B4F;
-    --deep: #0F3D24;
-    --banana: #FFD23F;
-    --fur: #8A5A2B;
-    --white: #FFFFFF;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: "Nunito", sans-serif;
-    font-size: 18px;
-    line-height: 1.6;
-    color: var(--deep);
-    background: var(--white);
-  }
-  h1, h2, h3 { font-family: "Baloo 2", sans-serif; line-height: 1.1; margin: 0; }
-  a { color: inherit; }
-  a:focus-visible { outline: 4px solid var(--deep); outline-offset: 3px; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kido Cartoon – Bachon ki 3D cartoon kahaniyan | Har roz ek nayi kahani</title>
+  <meta name="description" content="Kido Cartoon: bachon ke liye rang-birangi 3D cartoon kahaniyan, sabaq wali kahaniyan, hansi mazaak aur jadui garden adventures. Safe aur family-friendly. Roz shaam 6 baje nayi video.">
+  <meta name="theme-color" content="#14284b">
+  <link rel="canonical" href="https://kidocartoon.github.io/">
 
-  /* Hero */
-  .hero { background: var(--sky); position: relative; overflow: hidden; }
-  .sun {
-    position: absolute; top: 48px; right: 9%;
-    width: 130px; height: 130px; border-radius: 50%;
-    background: var(--banana);
-    animation: rise 1.4s ease-out both;
-  }
-  @keyframes rise { from { transform: translateY(160px); opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .sun { animation: none; } }
-  .hero .wrap { position: relative; padding-top: 28px; padding-bottom: 210px; }
-  .brand { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 26px; }
-  .hero h1 { font-size: clamp(46px, 9vw, 104px); font-weight: 800; margin-top: 64px; max-width: 9em; }
-  .hero p { font-size: 21px; max-width: 30em; margin: 20px 0 30px; }
-  .watch {
-    display: inline-block; text-decoration: none;
-    font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 22px;
-    background: var(--deep); color: var(--white);
-    padding: 14px 30px; border-radius: 999px;
-  }
-  .watch:hover { background: #000; }
-  .hills { position: absolute; left: 0; bottom: -2px; width: 100%; height: 200px; display: block; }
-  .monkey { position: absolute; right: 12%; bottom: 96px; width: 150px; height: auto; }
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kido Cartoon">
+  <meta property="og:title" content="Kido Cartoon – Har roz ek nayi kahani">
+  <meta property="og:description" content="Bachon ke liye rang-birangi 3D cartoon kahaniyan. Safe, saaf aur family-friendly. Roz shaam 6 baje nayi video.">
+  <meta property="og:url" content="https://kidocartoon.github.io/">
+  <meta property="og:image" content="https://kidocartoon.github.io/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kido Cartoon ke do bachay phoolon ke bagh mein">
+  <meta name="twitter:card" content="summary_large_image">
 
-  /* Week */
-  .week { background: var(--deep); color: var(--white); padding: 64px 0 72px; }
-  .week h2 { font-size: clamp(32px, 5vw, 48px); font-weight: 800; }
-  .week .when { margin: 8px 0 32px; color: var(--banana); font-weight: 700; }
-  .days { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
-  .days li { background: var(--leaf); border-radius: 18px 18px 6px 6px; padding: 16px 12px 20px; }
-  .days li:nth-child(even) { transform: translateY(14px); }
-  .days b { display: block; font-family: "Baloo 2", sans-serif; font-size: 22px; color: var(--banana); }
-  .days span { font-size: 16px; line-height: 1.3; display: block; }
+  <!-- Favicon (made from the channel's colours) -->
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
-  /* What you get */
-  .inside { padding: 80px 0 64px; }
-  .inside h2 { font-size: clamp(32px, 5vw, 48px); font-weight: 800; margin-bottom: 28px; }
-  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
-  .trio h3 { font-size: 26px; font-weight: 600; padding-top: 14px; border-top: 8px solid var(--banana); }
-  .trio div:nth-child(2) h3 { border-color: var(--leaf); }
-  .trio div:nth-child(3) h3 { border-color: var(--fur); }
-  .trio p { margin: 8px 0 0; }
+  <!-- Fonts (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 
-  /* Tool note */
-  .tool { background: #EAF7FF; padding: 48px 0; }
-  .tool h2 { font-size: 28px; font-weight: 600; margin-bottom: 10px; }
-  .tool p { max-width: 38em; margin: 0 0 10px; font-size: 16px; }
-
-  footer { padding: 28px 0 40px; font-size: 16px; }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; }
-
-  @media (max-width: 760px) {
-    .sun { width: 84px; height: 84px; top: 24px; right: 6%; }
-    .hero h1 { margin-top: 44px; }
-    .monkey { width: 104px; right: 6%; bottom: 84px; }
-    .days { grid-template-columns: repeat(2, 1fr); }
-    .days li:nth-child(even) { transform: none; }
-    .trio { grid-template-columns: 1fr; gap: 28px; }
-  }
-</style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Seedha content par jayein</a>
 
-<header class="hero">
-  <div class="sun" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="brand">Kido Cartoon</div>
-    <h1>Har roz ek nayi kahani</h1>
-    <p>Pyare bachon aur doston! Jungle ke janwar dost, hansi mazaak aur har kahani mein ek achhi baat. Bilkul saaf suthra, family-friendly cartoon.</p>
-    <a class="watch" href="https://www.youtube.com/@KidoCartoon-n2n8o">YouTube par dekhein</a>
-  </div>
-
-  <svg class="hills" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
-    <path fill="#2E9B4F" d="M0 120 C 240 20, 420 20, 660 110 S 1140 190, 1440 70 V200 H0 Z"/>
-    <path fill="#0F3D24" d="M0 170 C 300 100, 520 190, 800 150 S 1240 110, 1440 160 V200 H0 Z"/>
+  <!-- Butterfly shape, reused 3 times in the hero -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="butterfly" viewBox="0 0 48 40">
+      <path d="M24 20C14 2 2 4 4 16c1 8 12 8 20 4z" fill="currentColor"/>
+      <path d="M24 20C34 2 46 4 44 16c-1 8-12 8-20 4z" fill="currentColor"/>
+      <path d="M24 21C16 24 8 32 13 36c6 3 10-6 11-15z" fill="currentColor" opacity=".8"/>
+      <path d="M24 21C32 24 40 32 35 36c-6 3-10-6-11-15z" fill="currentColor" opacity=".8"/>
+      <circle cx="12" cy="13" r="3" fill="#fff" opacity=".7"/>
+      <circle cx="36" cy="13" r="3" fill="#fff" opacity=".7"/>
+      <rect x="23" y="12" width="2" height="22" rx="1" fill="#3a2a1a"/>
+      <path d="M24 12c-2-5-4-7-6-8M24 12c2-5 4-7 6-8" fill="none" stroke="#3a2a1a" stroke-width="1.2" stroke-linecap="round"/>
+    </symbol>
   </svg>
 
-  <svg class="monkey" viewBox="0 0 200 200" role="img" aria-label="Muskurata hua bandar">
-    <circle cx="38" cy="92" r="28" fill="#8A5A2B"/>
-    <circle cx="162" cy="92" r="28" fill="#8A5A2B"/>
-    <circle cx="38" cy="92" r="15" fill="#F3D2A6"/>
-    <circle cx="162" cy="92" r="15" fill="#F3D2A6"/>
-    <circle cx="100" cy="100" r="70" fill="#8A5A2B"/>
-    <ellipse cx="100" cy="118" rx="50" ry="44" fill="#F3D2A6"/>
-    <circle cx="78" cy="84" r="20" fill="#F3D2A6"/>
-    <circle cx="122" cy="84" r="20" fill="#F3D2A6"/>
-    <circle cx="80" cy="88" r="8" fill="#0F3D24"/>
-    <circle cx="120" cy="88" r="8" fill="#0F3D24"/>
-    <circle cx="83" cy="85" r="2.5" fill="#fff"/>
-    <circle cx="123" cy="85" r="2.5" fill="#fff"/>
-    <ellipse cx="100" cy="112" rx="6" ry="4" fill="#8A5A2B"/>
-    <path d="M74 128 Q100 156 126 128" fill="none" stroke="#0F3D24" stroke-width="6" stroke-linecap="round"/>
-  </svg>
-</header>
-
-<section class="week">
-  <div class="wrap">
-    <h2>Is hafte kya aa raha hai</h2>
-    <p class="when">Har roz shaam 6 baje (Pakistan time) nayi video</p>
-    <ul class="days">
-      <li><b>Peer</b><span>Hansi mazaak</span></li>
-      <li><b>Mangal</b><span>Sabaq wali kahani</span></li>
-      <li><b>Budh</b><span>Jungle adventure</span></li>
-      <li><b>Jumerat</b><span>Hansi mazaak</span></li>
-      <li><b>Juma</b><span>Dosti ki kahani</span></li>
-      <li><b>Hafta</b><span>Sabaq wali kahani</span></li>
-      <li><b>Itwar</b><span>Jadui adventure</span></li>
-    </ul>
-  </div>
-</section>
-
-<section class="inside">
-  <div class="wrap">
-    <h2>Yahan kya milega</h2>
-    <div class="trio">
-      <div>
-        <h3>Sabaq wali kahaniyan</h3>
-        <p>Chhoti aur lambi kahaniyan jo sach bolna, madad karna aur mil baant kar rehna sikhati hain.</p>
-      </div>
-      <div>
-        <h3>Jungle ke dost</h3>
-        <p>Bandar, haathi, khargosh aur un ke saathi, jo har roz kisi nayi mushkil ka hal dhoondte hain.</p>
-      </div>
-      <div>
-        <h3>Mehfooz content</h3>
-        <p>Koi darawni ya ghalat cheez nahi. Walidain be-fikar ho kar bachon ko dikha sakte hain.</p>
-      </div>
+  <!-- 1. HEADER -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="index.html">
+        <img src="images/logo-96.png" width="96" height="96" alt="Kido Cartoon logo">
+        <span>Kido Cartoon</span>
+      </a>
+      <nav class="main-nav" aria-label="Main menu">
+        <ul>
+          <li><a href="#kahaniyan">Kahaniyan</a></li>
+          <li><a href="#kirdaar">Kirdaar</a></li>
+          <li><a href="#schedule">Schedule</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-rose header-cta" href="https://www.youtube.com/@KidoCartoon-n2n8o" target="_blank" rel="noopener">Subscribe</a>
     </div>
-  </div>
-</section>
+  </header>
 
-<section class="tool">
-  <div class="wrap">
-    <h2>About Cartoon Bot</h2>
-    <p>Cartoon Bot is a private tool used only by the owner of the Kido Cartoon channel. It uploads the channel's own videos to its own YouTube channel on a schedule, using the YouTube Data API.</p>
-    <p>It is not offered to the public and does not collect data from viewers. Read the <a href="privacy.html">privacy policy</a>.</p>
-  </div>
-</section>
+  <main id="main">
 
-<footer>
-  <div class="wrap">
-    <span>Kido Cartoon</span>
-    <a href="privacy.html">Privacy policy</a>
-    <a href="mailto:info.kidocartoon@gmail.com">info.kidocartoon@gmail.com</a>
-  </div>
-</footer>
+    <!-- 2. HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-stage">
+      <div class="hero-media">
+        <picture>
+          <source media="(max-width: 699px)" srcset="images/hero-mobile.webp" type="image/webp">
+          <source media="(max-width: 699px)" srcset="images/hero-mobile.jpg" type="image/jpeg">
+          <source srcset="images/hero-wide.webp" type="image/webp">
+          <img src="images/hero-wide.jpg" width="1600" height="893" fetchpriority="high"
+               alt="Kido Cartoon ke do bachay, ek ladka aur ek ladki, dhoop mein phoolon ke bagh mein khade hain. Ladka haath hila kar hello keh raha hai.">
+        </picture>
+        <svg class="bf bf-1" viewBox="0 0 48 40" aria-hidden="true" focusable="false"><use href="#butterfly"/></svg>
+        <svg class="bf bf-2" viewBox="0 0 48 40" aria-hidden="true" focusable="false"><use href="#butterfly"/></svg>
+        <svg class="bf bf-3" viewBox="0 0 48 40" aria-hidden="true" focusable="false"><use href="#butterfly"/></svg>
+      </div>
 
+      <div class="hero-copy">
+        <h1 id="hero-title">Har roz ek nayi kahani</h1>
+        <p class="lead">Sabaq wali kahaniyan, hansi mazaak aur jadui garden adventures. Bachon ke liye, poori family ke saath dekhne ke liye.</p>
+        <a class="btn btn-sun btn-big" href="https://www.youtube.com/@KidoCartoon-n2n8o" target="_blank" rel="noopener">YouTube par dekhein</a>
+        <p class="hero-time">Roz shaam 6 baje (Pakistan time)</p>
+      </div>
+      </div>
+    </section>
+
+    <!-- 3. KIRDAAR (Characters) -->
+    <section class="section" id="kirdaar" aria-labelledby="kirdaar-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="kirdaar-title">Kirdaar</h2>
+          <p>Milein Kido Cartoon ke dost, Ahad aur Aini se.</p>
+        </div>
+        <div class="char-grid">
+          <article class="char-card is-ahad">
+            <picture>
+              <source srcset="images/ahad.webp" type="image/webp">
+              <img src="images/ahad.jpg" width="640" height="800" loading="lazy"
+                   alt="Ahad, Kido Cartoon ka ladka, muskura raha hai aur haath hila raha hai.">
+            </picture>
+            <h3 class="char-name">Ahad</h3>
+              <p>Ahad hamesha khush rehta hai aur har kisi ko pyaar se hello kehta hai. Wo shararti bhi hai aur dil ka bohat acha bhi!</p>
+          </article>
+          <article class="char-card is-aini">
+            <picture>
+              <source srcset="images/aini.webp" type="image/webp">
+              <img src="images/aini.jpg" width="640" height="800" loading="lazy"
+                   alt="Aini, Kido Cartoon ki ladki, do ponytails ke saath pyaari si muskurahat de rahi hai.">
+            </picture>
+            <h3 class="char-name">Aini</h3>
+              <p>Aini ko phool, titliyan aur nayi dosti bohat pasand hain. Uski muskurahat sab ko khush kar deti hai.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. KAHANIYAN (Stories)
+         HOW TO EDIT: for each card below, change the title, and paste your YouTube video
+         link in place of href="#" on the "Dekhein" button.
+         Thumbnails: add images/story-1.jpg ... images/story-6.jpg (800 x 450). Until you add
+         them, a dashed placeholder box is shown. -->
+    <section class="section bg-sky" id="kahaniyan" aria-labelledby="kahaniyan-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="kahaniyan-title">Kahaniyan</h2>
+          <p>Apni pasand ki kahani chunein aur dekhna shuru karein.</p>
+        </div>
+        <div class="story-grid">
+
+          <!-- STORY 1 -->
+          <article class="story-card">
+            <div class="thumb">
+              <div class="ph" aria-hidden="true">story-1.jpg<span>800 x 450</span></div>
+              <img src="images/story-1.jpg" width="800" height="450" loading="lazy" alt="Kahani 1 ki tasveer" onerror="this.style.display='none'">
+            </div>
+            <div class="story-body">
+              <span class="tag">Sabaq wali kahani</span>
+              <h3 id="s1-title">[STORY TITLE 1]</h3>
+              <!-- PASTE YOUTUBE LINK FOR STORY 1 IN href BELOW -->
+              <a class="btn btn-blue" id="s1-link" href="#" target="_blank" rel="noopener" aria-labelledby="s1-link s1-title">Dekhein</a>
+            </div>
+          </article>
+
+          <!-- STORY 2 -->
+          <article class="story-card">
+            <div class="thumb">
+              <div class="ph" aria-hidden="true">story-2.jpg<span>800 x 450</span></div>
+              <img src="images/story-2.jpg" width="800" height="450" loading="lazy" alt="Kahani 2 ki tasveer" onerror="this.style.display='none'">
+            </div>
+            <div class="story-body">
+              <span class="tag">Hansi mazaak</span>
+              <h3 id="s2-title">[STORY TITLE 2]</h3>
+              <!-- PASTE YOUTUBE LINK FOR STORY 2 IN href BELOW -->
+              <a class="btn btn-blue" id="s2-link" href="#" target="_blank" rel="noopener" aria-labelledby="s2-link s2-title">Dekhein</a>
+            </div>
+          </article>
+
+          <!-- STORY 3 -->
+          <article class="story-card">
+            <div class="thumb">
+              <div class="ph" aria-hidden="true">story-3.jpg<span>800 x 450</span></div>
+              <img src="images/story-3.jpg" width="800" height="450" loading="lazy" alt="Kahani 3 ki tasveer" onerror="this.style.display='none'">
+            </div>
+            <div class="story-body">
+              <span class="tag">Dosti ki kahani</span>
+              <h3 id="s3-title">[STORY TITLE 3]</h3>
+              <!-- PASTE YOUTUBE LINK FOR STORY 3 IN href BELOW -->
+              <a class="btn btn-blue" id="s3-link" href="#" target="_blank" rel="noopener" aria-labelledby="s3-link s3-title">Dekhein</a>
+            </div>
+          </article>
+
+          <!-- STORY 4 -->
+          <article class="story-card">
+            <div class="thumb">
+              <div class="ph" aria-hidden="true">story-4.jpg<span>800 x 450</span></div>
+              <img src="images/story-4.jpg" width="800" height="450" loading="lazy" alt="Kahani 4 ki tasveer" onerror="this.style.display='none'">
+            </div>
+            <div class="story-body">
+              <span class="tag">Garden adventure</span>
+              <h3 id="s4-title">[STORY TITLE 4]</h3>
+              <!-- PASTE YOUTUBE LINK FOR STORY 4 IN href BELOW -->
+              <a class="btn btn-blue" id="s4-link" href="#" target="_blank" rel="noopener" aria-labelledby="s4-link s4-title">Dekhein</a>
+            </div>
+          </article>
+
+          <!-- STORY 5 -->
+          <article class="story-card">
+            <div class="thumb">
+              <div class="ph" aria-hidden="true">story-5.jpg<span>800 x 450</span></div>
+              <img src="images/story-5.jpg" width="800" height="450" loading="lazy" alt="Kahani 5 ki tasveer" onerror="this.style.display='none'">
+            </div>
+            <div class="story-body">
+              <span class="tag">Jadui adventure</span>
+              <h3 id="s5-title">[STORY TITLE 5]</h3>
+              <!-- PASTE YOUTUBE LINK FOR STORY 5 IN href BELOW -->
+              <a class="btn btn-blue" id="s5-link" href="#" target="_blank" rel="noopener" aria-labelledby="s5-link s5-title">Dekhein</a>
+            </div>
+          </article>
+
+          <!-- STORY 6 -->
+          <article class="story-card">
+            <div class="thumb">
+              <div class="ph" aria-hidden="true">story-6.jpg<span>800 x 450</span></div>
+              <img src="images/story-6.jpg" width="800" height="450" loading="lazy" alt="Kahani 6 ki tasveer" onerror="this.style.display='none'">
+            </div>
+            <div class="story-body">
+              <span class="tag">Sabaq wali kahani</span>
+              <h3 id="s6-title">[STORY TITLE 6]</h3>
+              <!-- PASTE YOUTUBE LINK FOR STORY 6 IN href BELOW -->
+              <a class="btn btn-blue" id="s6-link" href="#" target="_blank" rel="noopener" aria-labelledby="s6-link s6-title">Dekhein</a>
+            </div>
+          </article>
+
+        </div>
+        <p class="swipe-hint">Aur kahaniyan dekhne ke liye swipe karein</p>
+      </div>
+    </section>
+
+    <!-- 5. WEEKLY SCHEDULE -->
+    <section class="section bg-sun" id="schedule" aria-labelledby="schedule-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="schedule-title">Is hafte kya aa raha hai</h2>
+          <p>Har roz shaam 6 baje (Pakistan time) nayi video.</p>
+        </div>
+        <ul class="week">
+          <li class="k-fun" data-day="Monday"><span class="day">Peer</span><span class="kind">Hansi mazaak</span><span class="today-badge">Aaj</span></li>
+          <li class="k-moral" data-day="Tuesday"><span class="day">Mangal</span><span class="kind">Sabaq wali kahani</span><span class="today-badge">Aaj</span></li>
+          <li class="k-garden" data-day="Wednesday"><span class="day">Budh</span><span class="kind">Garden adventure</span><span class="today-badge">Aaj</span></li>
+          <li class="k-fun" data-day="Thursday"><span class="day">Jumerat</span><span class="kind">Hansi mazaak</span><span class="today-badge">Aaj</span></li>
+          <li class="k-friend" data-day="Friday"><span class="day">Juma</span><span class="kind">Dosti ki kahani</span><span class="today-badge">Aaj</span></li>
+          <li class="k-moral" data-day="Saturday"><span class="day">Hafta</span><span class="kind">Sabaq wali kahani</span><span class="today-badge">Aaj</span></li>
+          <li class="k-magic" data-day="Sunday"><span class="day">Itwar</span><span class="kind">Jadui adventure</span><span class="today-badge">Aaj</span></li>
+        </ul>
+        <p class="schedule-note">Subscribe karein, taake koi kahani miss na ho!</p>
+      </div>
+    </section>
+
+    <!-- 6. WALIDAIN KE LIYE (For parents) -->
+    <section class="section bg-navy" id="walidain" aria-labelledby="walidain-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="walidain-title">Walidain ke liye</h2>
+          <p>Aap ke bachay ke liye mehfooz aur saaf kahaniyan.</p>
+        </div>
+        <div class="parent-grid">
+          <div class="parent-item">
+            <h3>Mehfooz aur saaf</h3>
+            <p>Har video family-friendly hai, jo bachay aur bade saath baith kar dekh sakte hain.</p>
+          </div>
+          <div class="parent-item">
+            <h3>Koi violence nahi</h3>
+            <p>Na maar-dhaar, na darawne scenes. Sirf pyaari aur narm kahaniyan.</p>
+          </div>
+          <div class="parent-item">
+            <h3>Achhi aqdaar</h3>
+            <p>Hamari kahaniyan sach bolna, share karna aur meherbani jaisi achhi baatein sikhati hain.</p>
+          </div>
+          <div class="parent-item">
+            <h3>Hanste hue seekhna</h3>
+            <p>Hansi mazaak aur sabaq ek saath, taake bachay maze se seekhein.</p>
+          </div>
+        </div>
+        <p class="parent-close">Hamara maqsad hai ke aap befikr ho kar bachon ko Kido Cartoon dekhne dein.</p>
+      </div>
+    </section>
+
+    <!-- 7. ABOUT CARTOON BOT (English) -->
+    <section class="section" id="cartoon-bot" aria-labelledby="bot-title">
+      <div class="wrap">
+        <div class="bot-box">
+          <h2 id="bot-title">About Cartoon Bot</h2>
+          <p>Cartoon Bot is a private tool used only by the owner of the Kido Cartoon channel. It uploads the channel's own videos to its own YouTube channel on a schedule, using the YouTube Data API. It is not offered to the public and does not collect data from viewers.</p>
+          <a class="btn btn-sun" href="privacy.html">Read our Privacy Policy</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 8. FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-name">Kido Cartoon</p>
+      <ul class="footer-links">
+        <li><a href="https://www.youtube.com/@KidoCartoon-n2n8o" target="_blank" rel="noopener">YouTube channel</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="mailto:info.kidocartoon@gmail.com">info.kidocartoon@gmail.com</a></li>
+      </ul>
+      <p class="footer-small">&copy; 2026 Kido Cartoon. Har roz ek nayi kahani.</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
 </body>
 </html>
